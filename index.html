@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get VIP Key Script</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            max-width: 380px;
+            width: 90%;
+            border: 1px solid #333;
+        }
+        h2 { color: #ff0050; margin-bottom: 10px; }
+        .btn {
+            background-color: #ff0050;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn:hover { background-color: #e00047; }
+        .btn:disabled { background-color: #444; cursor: not-allowed; }
+        .key-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #252525;
+            border: 2px dashed #00ffcc;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffcc;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔑 GET VIP KEY</h2>
+    <p style="color: #aaa; font-size: 14px;">ทำภารกิจกดติดตาม TikTok และรอเวลาเพื่อรับคีย์เข้าสคริปต์</p>
+
+    <!-- Step 1: ปุ่มไป TikTok -->
+    <button id="tiktokBtn" class="btn" onclick="startTask()">1. กดติดตาม TikTok</button>
+
+    <!-- ตัวนับเวลา -->
+    <p id="timerText" style="display: none; color: #ffcc00; margin-top: 15px; font-weight: bold;"></p>
+
+    <!-- Step 2: ปุ่มรับคีย์ -->
+    <button id="getKeyBtn" class="btn" style="background-color: #00c853; display: none;" onclick="showKey()" disabled>
+        2. รอเวลา...
+    </button>
+
+    <!-- กล่องแสดง Key -->
+    <div id="keyDisplay" class="key-box" style="display: none;"></div>
+</div>
+
+<script>
+    // 🔗 เปลี่ยนเป็นลิงก์ TikTok ของคุณตรงนี้
+    const tiktokUrl = "https://www.tiktok.com"; 
+    
+    // ⏱️ ตั้งเวลารอ (เช่น 15 วินาที)
+    const waitTime = 15; 
+    let countdown = waitTime;
+
+    function startTask() {
+        // เปิด TikTok
+        window.open(tiktokUrl, '_blank');
+
+        document.getElementById('tiktokBtn').style.display = 'none';
+        document.getElementById('getKeyBtn').style.display = 'block';
+        document.getElementById('timerText').style.display = 'block';
+
+        const timer = setInterval(() => {
+            document.getElementById('timerText').innerText = `กรุณารออยู่ในหน้านี้... (${countdown} วินาที)`;
+            document.getElementById('getKeyBtn').innerText = `รอเวลา... (${countdown})`;
+            countdown--;
+
+            if (countdown < 0) {
+                clearInterval(timer);
+                document.getElementById('timerText').style.display = 'none';
+                
+                const getKeyBtn = document.getElementById('getKeyBtn');
+                getKeyBtn.disabled = false;
+                getKeyBtn.innerText = "ปลดล็อกคีย์แล้ว! กดเพื่อดูคีย์";
+            }
+        }, 1000);
+    }
+
+    function showKey() {
+        document.getElementById('getKeyBtn').style.display = 'none';
+        const keyDisplay = document.getElementById('keyDisplay');
+        keyDisplay.style.display = 'block';
+        
+        // แสดง Key VIP ของจริง
+        keyDisplay.innerHTML = `YOUR VIP KEY:<br><span style="color:#fff;">VIP-KEY-FFF</span>`;
+    }
+</script>
+
+</body>
+</html>
